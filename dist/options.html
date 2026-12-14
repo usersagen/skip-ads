@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>B站跳广告视频总结 · 设置</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; padding: 32px 20px 48px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+        font-size: 14px; color: #1f2328; background: #f6f7f8;
+      }
+      .card {
+        position: relative;
+        max-width: 640px; margin: 0 auto; padding: 24px 24px 20px;
+        background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, .05);
+      }
+      h1 { margin: 0 0 4px; font-size: 18px; }
+      label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 13px; }
+      input {
+        width: 100%; padding: 8px 10px; font: inherit;
+        border: 1px solid #d7dadd; border-radius: 6px; outline: none; background: #fff;
+      }
+      input:focus { border-color: #fb7299; }
+      .hint { margin: 6px 0 0; color: #9aa0a6; font-size: 12px; line-height: 1.6; }
+      .hint a { color: #fb7299; text-decoration: underline; text-underline-offset: 2px; }
+      .switch-row {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; margin-top: 16px;
+      }
+      .switch-label { flex: 1; font-size: 13px; font-weight: 600; line-height: 1.45; }
+      .switch {
+        position: relative; display: inline-block;
+        width: 38px; height: 22px; margin: 0; flex: none; cursor: pointer;
+      }
+      .switch input {
+        position: absolute; width: 1px; height: 1px;
+        margin: 0; padding: 0; border: none;
+        opacity: 0; pointer-events: none;
+      }
+      .switch .slider {
+        position: absolute; inset: 0;
+        background: #d1d5db; border-radius: 999px;
+        transition: background .18s ease;
+      }
+      .switch .slider::after {
+        content: ''; position: absolute; left: 3px; top: 3px;
+        width: 16px; height: 16px; border-radius: 50%;
+        background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+        transition: transform .18s ease;
+      }
+      .switch input:checked + .slider { background: #fb7299; }
+      .switch input:checked + .slider::after { transform: translateX(16px); }
+      .switch input:focus-visible + .slider {
+        box-shadow: 0 0 0 3px rgba(251, 114, 153, .25);
+      }
+      .slider-row { margin-top: 16px; }
+      .slider-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        margin-bottom: 6px; font-size: 13px; font-weight: 600;
+      }
+      .slider-head b {
+        color: #fb7299; font-size: 12px; font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .dual-range { position: relative; height: 34px; }
+      .dual-track, .dual-fill {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        height: 5px; border-radius: 999px;
+      }
+      .dual-track { left: 0; right: 0; background: #e5e7eb; }
+      .dual-fill { left: 0; width: 0; background: #fb7299; }
+      .dual-range input[type="range"] {
+        position: absolute; left: 0; top: 0; width: 100%; height: 34px;
+        margin: 0; padding: 0; border: none; background: transparent;
+        -webkit-appearance: none; appearance: none;
+        pointer-events: none;
+      }
+      .dual-range input[type="range"]:focus { outline: none; }
+      .dual-range input[type="range"]::-webkit-slider-runnable-track {
+        height: 34px; background: transparent; border: none;
+      }
+      .dual-range input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        width: 18px; height: 18px; margin-top: 8px;
+        border-radius: 50%; background: #fb7299; border: 2px solid #fff;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, .25);
+        cursor: pointer; pointer-events: auto;
+      }
+      .dual-range input[type="range"]:focus-visible::-webkit-slider-thumb {
+        box-shadow: 0 0 0 4px rgba(251, 114, 153, .25);
+      }
+      .dual-scale {
+        display: flex; justify-content: space-between;
+        margin-top: 2px; color: #9aa0a6; font-size: 11px;
+      }
+      .hint.error { color: #dc2626; }
+      .bar {
+        position: absolute; top: 20px; right: 24px;
+        display: flex; flex-direction: row-reverse; align-items: center; gap: 12px;
+        margin: 0;
+      }
+      button {
+        height: 34px; padding: 0 20px; border: none; border-radius: 6px;
+        background: #fb7299; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
+      }
+      button:hover { opacity: .9; }
+      #status { color: #059669; font-size: 13px; max-width: 320px; text-align: right; }
+      #status.error { color: #dc2626; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>B站跳广告视频总结设置</h1>
+      <div class="bar">
+        <button id="save" type="button">保存</button>
+        <span id="status"></span>
+      </div>
+
+      <label for="key">API Key</label>
+      <input id="key" type="password" placeholder="sk-..." autocomplete="off" />
+      <p class="hint">在 <a href="https://platform.deepseek.com/" target="_blank" rel="noopener noreferrer">platform.deepseek.com</a> 创建，格式形如 sk-xxxxxxxx。</p>
+
+      <label for="base">Base URL</label>
+      <input id="base" type="url" placeholder="https://api.deepseek.com/v1" autocomplete="off" />
+      <p class="hint">仅支持 https；自定义地址首次保存时会申请该域名的访问权限，且该地址会接收你的 API Key。</p>
+
+      <label for="ad-model">广告识别模型</label>
+      <input id="ad-model" type="text" placeholder="deepseek-v4-flash" autocomplete="off" />
+      <p class="hint">识别任务量大，建议使用更便宜的模型，例如 deepseek-v4-flash。</p>
+
+      <label for="summary-model">视频总结模型</label>
+      <input id="sum-model" type="text" placeholder="deepseek-v4-pro" autocomplete="off" />
+      <p class="hint">总结更看重质量，建议使用更强的模型，例如 deepseek-v4-pro。</p>
+
+      <div class="switch-row">
+        <span class="switch-label">广告片段自动跳过</span>
+        <label class="switch">
+          <input id="auto-skip" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="switch-row">
+        <span class="switch-label">进入视频页自动分析字幕并识别广告</span>
+        <label class="switch">
+          <input id="auto-analyze" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="switch-row">
+        <span class="switch-label">按时长限制自动识别（只影响自动识别，手动分析不受限）</span>
+        <label class="switch">
+          <input id="duration-filter" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <span>自动识别时长范围</span>
+          <b id="range-label">5 分钟 – 30 分钟</b>
+        </div>
+        <div class="dual-range" id="dual-range">
+          <div class="dual-track"></div>
+          <div class="dual-fill" id="range-fill"></div>
+          <input id="min-minutes" type="range" min="0" max="180" step="1" value="5" aria-label="最短时长" />
+          <input id="max-minutes" type="range" min="1" max="180" step="1" value="30" aria-label="最长时长" />
+        </div>
+        <div class="dual-scale">
+          <span>0 · 不限</span>
+          <span>90</span>
+          <span>180 · 不限</span>
+        </div>
+      </div>
+
+      <p class="hint" id="range-hint">拖动两个圆点选择范围；最左端表示不限制最短，最右端表示不限制最长。时长过滤只决定是否自动调用模型，已有缓存仍会自动跳过。</p>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>

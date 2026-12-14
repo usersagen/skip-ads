@@ -1,0 +1,23 @@
+{
+  "name": "skip-ads",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "B站视频广告自动跳过与视频总结扩展",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "bilibili",
+    "ad-skip",
+    "subtitle",
+    "deepseek"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "B站跳广告视频总结助手"
+  },
+  "extensionDescription": {
+    "message": "基于字幕识别 B 站视频中的广告并自动跳过，同时生成带时间戳的视频总结。"
+  },
+  "actionTitle": {
+    "message": "打开 B 站跳广告视频总结助手"
+  }
+}
